@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My School - R.D. Rajpal School</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --text-color: #2d3436;
+            --accent: #4834d4;
+        }
+
+        /* --- NEW BLOCKQUOTE STYLING --- */
+        blockquote {
+            background: rgba(72, 52, 212, 0.05);
+            border-left: 8px solid var(--accent);
+            margin: 30px 0;
+            padding: 20px 30px;
+            border-radius: 0 20px 20px 0;
+            font-style: italic;
+            position: relative;
+        }
+
+        blockquote::before {
+            content: '“';
+            font-size: 5rem;
+            color: var(--accent);
+            opacity: 0.1;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .container {
+            position: relative;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            max-width: 850px;
+            width: 100%;
+            padding: 50px;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .shape-1 {
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .profile-img {
+            position: relative;
+            z-index: 1;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #fff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3.5rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            margin: 0;
+            background: linear-gradient(to right, #4834d4, #be2edd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+            padding: 10px 0;
+            z-index: 100;
+            margin-bottom: 20px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .info-card {
+            position: relative;
+            top: 0;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-bottom: 4px solid var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .info-card:hover {
+            top: -10px; 
+            background: var(--accent);
+            color: white;
+        }
+
+        h2, h3 {
+            color: #686de0;
+            border-left: 5px solid #4834d4;
+            padding-left: 15px;
+            margin-top: 40px;
+        }
+
+        p {
+            line-height: 1.8;
+            color: var(--text-color);
+            position: relative;
+            z-index: 1;
+        }
+
+        .media-container {
+            position: relative;
+            margin-top: 30px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            background: #eee;
+        }
+
+        iframe {
+            width: 100%;
+            border: none;
+            display: block;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-style: italic;
+            color: #777;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 30px 20px; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="https://rdrajpalschooldwarka.com/" class="floating-badge">
+        📍 Visit School
+    </a>
+
+    <div class="container">
+        <div class="shape-1"></div>
+
+        <div style="text-align: center;">
+            <img src="DS.jpg" alt="Darshil's Profile" class="profile-img">
+            
+            <div class="sticky-header">
+                <h1>Welcome to My School</h1>
+            </div>
+            
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center">
+                    <img src="image-removebg-preview.png" alt="Profile" class="profile-img img-fluid">
+                </div>
+                <div class="col-md-8">
+                    <div class="row g-3">
+                        <div class="col-sm-4">
+                            <div class="info-card"><strong>Student</strong><br>Darshil Singh</div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="info-card"><strong>Class</strong><br>7th Grade</div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="info-card"><strong>Section</strong><br>7A</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3>✨ Inspiration</h3>
+        <blockquote>
+            "Education is not the learning of facts, but the training of the mind to think."
+            <br><strong>- School Motto</strong>
+        </blockquote>
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="info-card h-100 text-center">
+                    <h4>🔬 Labs</h4>
+                    <p>High-tech science and computer labs.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card h-100 text-center">
+                    <h4>🏆 Sports</h4>
+                    <p>Expansive fields for cricket and football.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card h-100 text-center">
+                    <h4>🎨 Arts</h4>
+                    <p>Vibrant spaces for music and creativity.</p>
+                </div>
+            </div>
+        </div>
+
+        <h3>💬 From the Principal</h3>
+        <blockquote style="border-left-color: #e73c7e;">
+            Our mission at R.D. Rajpal School is to provide a nurturing environment where every student can excel academically and grow into a responsible citizen of the world.
+        </blockquote>
+
+        <h3>📍 Find Us Here</h3>
+        <div class="media-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.242854949576!2d77.0583526150817!3d28.592506482433552!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1ad3f8f6560b%3A0x6b4c102b4859944c!2sR.D.%20Rajpal%20School!5e0!3m2!1sen!2sin!4v1625567890123!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+        <footer>
+            <p>Designed with ❤️ by Darshil Singh | R.D. Rajpal School</p>
+        </footer>
+    </div>
+
+</body>
+</html>
